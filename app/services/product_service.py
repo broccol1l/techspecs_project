@@ -5,6 +5,7 @@ from app.schemas.product_schema import ProductCreate, ProductImageCreate
 from app.models.product import ProductModel, ProductImageModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from sqlalchemy import select
 
 UPLOAD_DIR = "app/static/uploads"
 
@@ -15,6 +16,17 @@ async def create_product_service(product_data: ProductCreate, db: AsyncSession):
     await db.refresh(add_prod_db)
 
     return add_prod_db
+
+async def get_all_product_service(db: AsyncSession):
+    query = select(ProductModel).options(selectinload(ProductModel.images))
+    result = await db.execute(query)
+    return result.scalars().all()
+
+async def get_product_by_id(product_id: int, db: AsyncSession):
+    query = select(ProductModel).where(ProductModel.id==product_id).options(selectinload(ProductModel.images))
+    result = await db.execute(query)
+    return result.scalar_one_or_none()
+    
 
 async def add_image_to_product_service(
         product_id: int,
