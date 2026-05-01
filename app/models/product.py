@@ -3,6 +3,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, ForeignKey, Boolean
 from sqlalchemy.dialects.postgresql import JSONB
 
+
 class ProductModel(Base):
     __tablename__ = "products"
 
